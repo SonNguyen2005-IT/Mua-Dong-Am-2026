@@ -1,0 +1,1 @@
+$("all").innerHTML = cardsHtml(PRODUCTS);

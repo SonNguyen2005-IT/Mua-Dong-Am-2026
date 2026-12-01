@@ -1,0 +1,74 @@
+.two {
+  display: grid;
+  grid-template-columns: 1.2fr .95fr;
+  gap: 24px;
+  align-items: start;
+}
+.two > .panel:last-child { position: sticky; top: 88px; }
+@media (max-width: 840px) {
+  .two { grid-template-columns: 1fr; }
+  .two > .panel:last-child { position: static; }
+}
+
+.sn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--onwine);
+  font: 700 13px "Be Vietnam Pro", sans-serif;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.fg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .fg { grid-template-columns: 1fr; } }
+
+label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+.fg label { margin-top: 0; }
+input, select, textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wine) 15%, transparent);
+}
+
+.payopt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 10px 0 0;
+  cursor: pointer;
+  background: var(--bg);
+}
+.payopt input { width: auto; margin-top: 4px; accent-color: var(--wine); }
+.payopt b { display: block; font-weight: 600; font-size: 15px; }
+.payopt small { color: var(--muted); font-size: 13px; display: block; margin-top: 2px; }
+.payopt:has(input:checked) {
+  border-color: var(--wine);
+  background: color-mix(in srgb, var(--amber) 14%, var(--surface));
+}
+
+#qrbox {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--bg);
+  margin-top: 18px;
+  text-align: center;
+}
+.qrbox-title { font-size: 17px; margin-bottom: 6px; }
+.qrinfo-txt { margin-top: 12px; line-height: 1.55; }

@@ -1,0 +1,939 @@
+/* ==========================================================================
+   1. Variables & Theme
+   ========================================================================== */
+:root {
+  --font: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --bg: #fff6ea;
+  --surface: #fffdf9;
+  --ink: #361710;
+  --muted: #775446;
+  --wine: #8c2a1c;
+  --wine-deep: #6d1e13;
+  --banner-start: #8c2a1c;
+  --banner-end: #6d1e13;
+  --amber: #f2a03d;
+  --peach: #fbe0b8;
+  --line: #ead0ae;
+  --onwine: #fff8ee;
+  --shadow-sm: 0 2px 8px rgba(54, 23, 16, .05);
+  --shadow-md: 0 12px 28px rgba(54, 23, 16, .09);
+}
+
+:root[data-theme="dark"] {
+  --bg: #24100b;
+  --surface: #331811;
+  --ink: #ffeede;
+  --muted: #cfa78e;
+  --wine: #f3a545;
+  --wine-deep: #d88827;
+  --banner-start: #6e2015;
+  --banner-end: #49130c;
+  --peach: #52281a;
+  --line: #552f22;
+  --onwine: #24100b;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .22);
+  --shadow-md: 0 14px 30px rgba(0, 0, 0, .32);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #24100b;
+    --surface: #331811;
+    --ink: #ffeede;
+    --muted: #cfa78e;
+    --wine: #f3a545;
+    --wine-deep: #d88827;
+    --banner-start: #6e2015;
+    --banner-end: #49130c;
+    --peach: #52281a;
+    --line: #552f22;
+    --onwine: #24100b;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, .22);
+    --shadow-md: 0 14px 30px rgba(0, 0, 0, .32);
+    color-scheme: dark;
+  }
+}
+
+/* ==========================================================================
+   2. Reset & Base
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+  padding-bottom: 64px;
+  animation: fadein .28s ease;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+h1, h2, h3 {
+  font-family: var(--font);
+  line-height: 1.2;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.narrow {
+  max-width: 740px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. Utilities
+   ========================================================================== */
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.mt-24 { margin-top: 24px; }
+.mt-28 { margin-top: 28px; }
+.mb-22 { margin-bottom: 22px; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 14px;
+}
+
+.field-lbl {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 16px 0 8px;
+}
+
+/* ==========================================================================
+   4. Topbar & Navigation
+   ========================================================================== */
+.ann,
+.top {
+  background: var(--banner-end);
+  color: #fff6ea;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 66px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.logo,
+.nav .brand {
+  font: 800 17px/1.2 var(--font);
+  color: var(--wine);
+  text-decoration: none;
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img,
+.logo img,
+.nav .brand img {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--peach);
+  border: 1.5px solid var(--line);
+  flex-shrink: 0;
+  display: block;
+}
+
+.links,
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.nav a.l,
+.nav nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background .18s, color .18s;
+}
+
+.nav a.l:hover,
+.nav nav a:hover {
+  background: color-mix(in srgb, var(--peach) 55%, transparent);
+}
+
+.nav a.l.on,
+.nav nav a.on {
+  background: var(--peach);
+  color: var(--wine);
+  font-weight: 600;
+}
+
+.cartbtn,
+.nav nav a.cart-link {
+  border-radius: 999px;
+  background: var(--wine);
+  color: var(--onwine);
+  padding: 9px 16px;
+  font: 600 14px/1 var(--font);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.cartbtn:hover,
+.nav nav a.cart-link:hover {
+  background: var(--wine-deep);
+  color: var(--onwine);
+}
+
+.cartbtn b,
+.nav .badge {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #361710;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 6px;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .logo,
+  .nav .brand {
+    width: 100%;
+    order: -1;
+    margin-bottom: 2px;
+    font-size: 16px;
+  }
+
+  .links,
+  .nav nav {
+    gap: 2px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .links {
+    max-width: calc(100% - 135px);
+  }
+
+  .nav nav {
+    width: 100%;
+  }
+
+  .nav nav a.cart-link {
+    margin-left: auto;
+  }
+
+  .links::-webkit-scrollbar,
+  .nav nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a.l,
+  .nav nav a {
+    padding: 7px 11px;
+    font-size: 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+/* ==========================================================================
+   5. Sections & Typography
+   ========================================================================== */
+section.s,
+section.sec {
+  padding: 52px 0 0;
+}
+
+section.s + section.s,
+section.sec + section.sec {
+  border-top: 1px solid var(--line);
+  margin-top: 52px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font: 700 12px/1 var(--font);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--wine);
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -.015em;
+  margin-bottom: 8px;
+}
+
+.lead {
+  color: var(--muted);
+  margin: 0 0 26px;
+  width: 100%;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. Buttons & Panels
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font: 600 15px/1.2 var(--font);
+  cursor: pointer;
+  background: var(--amber);
+  color: #361710;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s, filter .18s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn.alt {
+  background: var(--wine);
+  color: var(--onwine);
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, .08);
+  border: 1.5px solid rgba(255, 247, 236, .55);
+  color: #fff7ec;
+  box-shadow: none;
+}
+
+.btn.ghost:hover {
+  background: rgba(255, 255, 255, .16);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+}
+
+.panel h3 {
+  margin-bottom: 14px;
+  font-size: 21px;
+}
+
+/* ==========================================================================
+   7. Product Grid & Card
+   ========================================================================== */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.grid > .card {
+  flex: 0 1 calc((100% - 40px) / 3);
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .grid > .card {
+    flex: 0 1 calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid > .card {
+    flex: 0 1 100%;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--wine) 45%, var(--line));
+}
+
+.card.is-open {
+  z-index: 30;
+}
+
+.card.is-open:hover {
+  transform: none;
+}
+
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-media {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--peach) 60%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  display: grid;
+  place-items: center;
+  font-size: 62px;
+  margin-bottom: 12px;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .25s ease;
+}
+
+.card:hover .card-media img {
+  transform: scale(1.03);
+}
+
+.card-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.card-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--wine);
+}
+
+.card-cart-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--wine) 25%, var(--line));
+  background: var(--peach);
+  color: var(--wine);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .15s ease, color .15s ease, transform .15s ease;
+}
+
+.card-cart-btn:hover {
+  background: var(--wine);
+  color: var(--onwine);
+  transform: scale(1.06);
+}
+
+.card-cart-btn.added {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+
+/* ==========================================================================
+   8. Quick-Add Panel & Toast
+   ========================================================================== */
+.card-quick-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--wine) 35%, var(--line));
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 14px 32px rgba(45, 27, 18, .24);
+  animation: qpSlideUp .16s ease-out;
+}
+
+@keyframes qpSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.qp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.qp-head b {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--wine);
+}
+
+.qp-close {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.qp-close:hover {
+  background: var(--peach);
+  color: var(--wine);
+}
+
+.qp-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.qp-opts label {
+  position: relative;
+  cursor: pointer;
+}
+
+.qp-opts input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qp-opts span {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+
+.qp-opts input:checked + span {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--onwine);
+}
+
+.qp-opts input:focus-visible + span {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.qp-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.qp-qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qp-qty-ctrl button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--wine) 25%, var(--line));
+  background: var(--peach);
+  color: var(--wine);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.qp-qty-ctrl button:hover {
+  background: var(--wine);
+  color: var(--onwine);
+}
+
+.qp-qty-ctrl b {
+  min-width: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.qp-submit {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  background: var(--wine);
+  color: var(--onwine);
+  font: 700 13px/1.2 var(--font);
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.qp-submit:hover {
+  background: var(--wine-deep);
+}
+
+.qa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 1100;
+  background: #2d1b12;
+  color: #fff7ec;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.qa-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   9. Shared Order UI
+   ========================================================================== */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.stepper b {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.stepper b.on {
+  background: var(--wine);
+  color: var(--onwine);
+  border-color: var(--wine);
+  font-weight: 600;
+}
+
+.stepper i {
+  flex: 0 0 24px;
+  height: 2px;
+  background: var(--line);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.line.sum-line {
+  grid-template-columns: 1fr auto;
+}
+
+.line small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--wine);
+  background: transparent;
+  color: var(--wine);
+  font-size: 19px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.qty button:hover {
+  background: var(--wine);
+  color: var(--onwine);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 800 24px/1.2 var(--font);
+  padding-top: 16px;
+  color: var(--wine);
+}
+
+.empty {
+  color: var(--muted);
+  padding: 12px 0;
+}
+
+.empty a {
+  color: var(--wine);
+  font-weight: 600;
+}
+
+.err {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--wine);
+  font-weight: 600;
+  min-height: 1.4em;
+}
+
+.qrph {
+  width: 210px;
+  height: 210px;
+  margin: 10px auto 0;
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  padding: 16px;
+  font-size: 13.5px;
+}
+
+.qrimg {
+  max-width: 220px;
+  width: 100%;
+  border-radius: 12px;
+  background: #fff;
+  padding: 8px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+}
+
+.bank-name {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: clamp(10.5px, 2.85vw, 14.5px);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   10. Footer
+   ========================================================================== */
+footer {
+  flex-shrink: 0;
+  background: #280f0a;
+  color: #ead0b5;
+  padding: 36px 0 calc(28px + env(safe-area-inset-bottom, 0px));
+  font-size: 14px;
+}
+
+footer .fmeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px 40px;
+}
+
+footer .finfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 768px) {
+  footer .fmeta {
+    flex-direction: column;
+  }
+}
+
+footer a {
+  color: var(--amber);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.fcopy {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: 13px;
+  color: rgba(234, 208, 181, .78);
+}
+
+/* ==========================================================================
+   11. Accessibility: Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  main,
+  .card,
+  .card-media img,
+  .btn,
+  .card-quick-panel,
+  .qa-toast {
+    transition: none;
+    animation: none;
+  }
+  .card:hover,
+  .btn:hover {
+    transform: none;
+  }
+}

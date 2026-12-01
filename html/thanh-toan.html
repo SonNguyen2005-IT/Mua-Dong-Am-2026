@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thanh toán – Chiến dịch "Mùa Đông Ấm 2026"</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/thanh-toan.css">
+</head>
+<body data-base="../">
+
+  <nav class="nav" aria-label="Điều hướng chính">
+    <div class="wrap">
+      <a class="logo" href="../index.html">
+        <img class="logo-img" src="../hinh-anh/avt chien dich.png" alt="Avt Chiến dịch Mùa Đông Ấm 2026" onerror="this.style.display='none'">
+        Chiến dịch "Mùa Đông Ấm 2026"
+      </a>
+      <div class="links">
+        <a class="l" href="../index.html">Trang chủ</a>
+        <a class="l" href="thuc-don.html">Thực đơn</a>
+        <a class="l" href="gioi-thieu.html">Giới thiệu</a>
+        <a class="l" href="lien-he.html">Liên hệ</a>
+      </div>
+      <a class="cartbtn" href="gio-hang.html">Giỏ hàng<b id="cnt">0</b></a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="s">
+      <div class="wrap">
+        <div class="stepper"><b>1. Giỏ hàng</b><i></i><b class="on">2. Thanh toán</b><i></i><b>3. Hoàn tất</b></div>
+        <h2 class="mb-22">Thanh toán</h2>
+        <div class="two">
+          <div class="panel">
+            <h3><span class="sn">1</span>Thông tin nhận hàng</h3>
+            <div class="fg">
+              <div>
+                <label for="n">Họ và tên</label>
+                <input id="n" autocomplete="name" placeholder="Nguyễn Văn A">
+              </div>
+              <div>
+                <label for="p">Số điện thoại</label>
+                <input id="p" type="tel" autocomplete="tel" placeholder="09xx xxx xxx">
+              </div>
+            </div>
+            <label for="c">Địa chỉ nhận hàng</label>
+            <input id="c" placeholder="Ví dụ:KTX / Tòa nhà...">
+            <label for="t">Ghi chú thêm (tùy chọn)</label>
+            <textarea id="t" rows="2" placeholder="Khung giờ nhận hàng, lưu ý cho BTC..."></textarea>
+
+            <h3 class="mt-28"><span class="sn">2</span>Hình thức thanh toán</h3>
+            <label class="payopt">
+              <input type="radio" name="pay" value="Tiền mặt khi nhận hàng" checked>
+              <span><b>Thanh toán khi nhận hàng</b></span>
+            </label>
+            <label class="payopt">
+              <input type="radio" name="pay" value="Chuyển khoản">
+              <span><b>Chuyển khoản qua mã qr</b></span>
+            </label>
+          </div>
+
+          <div class="panel">
+            <h3>Tóm tắt đơn hàng</h3>
+            <div id="sum"></div>
+            <div class="total"><span>Tổng cộng</span><span id="tot2">0đ</span></div>
+            <div id="qrbox" hidden>
+              <h3 class="qrbox-title">Thông tin chuyển khoản</h3>
+              <div id="qrimg"></div>
+              <p class="note qrinfo-txt" id="qrinfo"></p>
+            </div>
+            <p class="mt-20"><button class="btn btn-full" id="place" type="button">Đặt hàng</button></p>
+            <div class="err" id="err" role="alert"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ <footer>
+    <div class="wrap fmeta">
+      <div>
+        <b>Hội Đồng hương Sinh viên Phú Thọ tại Đại học Thương Mại</b><br>
+        <span>Chiến dịch "Mùa Đông Ấm 2026" – Vương Một Vệt Ấm</span>
+      </div>
+      <div class="finfo">
+        <span>Trưởng BLL: <b>Trần Thị Thuỳ Linh</b></span>
+        <span>SĐT: <a href="tel:0387805891" data-copy="0387805891">0387805891</a></span>
+        <span>Fanpage Hội: <b>Hội Đồng hương Sinh viên Phú Thọ tại Đại học Thương Mại</b></span>
+        <span>Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hdhsvpt.dhtm@gmail.com" target="_blank" rel="noopener noreferrer">hdhsvpt.dhtm@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/chung.js"></script>
+  <script src="../js/thanh-toan.js"></script>
+</body>
+</html>

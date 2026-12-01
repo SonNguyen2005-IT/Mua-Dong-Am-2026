@@ -1,0 +1,24 @@
+.ok {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--peach);
+  font-size: 34px;
+  margin-bottom: 14px;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: 14px/1.6 "Be Vietnam Pro", sans-serif;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+#bqr { text-align: center; margin-bottom: 10px; }
+#binfo { margin: 0; line-height: 1.6; }

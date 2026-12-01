@@ -1,0 +1,16 @@
+.del {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.del:hover {
+  color: var(--onwine);
+  background: var(--wine);
+  border-color: var(--wine);
+}

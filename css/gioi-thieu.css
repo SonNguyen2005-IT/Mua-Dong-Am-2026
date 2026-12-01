@@ -1,0 +1,13 @@
+.faq-h2 { font-size: 26px; }
+.about-card p:first-child { margin-top: 0; }
+.about-card p:last-child { margin-bottom: 0; }
+
+details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 10px 0 0; color: var(--muted); }
