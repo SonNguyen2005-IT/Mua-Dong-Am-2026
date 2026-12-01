@@ -1,5 +1,5 @@
 // Dán URL Web App từ Google Apps Script vào giữa dấu ngoặc kép bên dưới
-const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxgWOkJj-WdVPwFV25S2UgwkCDETIUv3Jr3EcAKrynO11STDcBCAD9zN0SseTBXLW-LIA/exec";
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby2QiKbOOUVsGbGgDj3VGUZ-smNZoFwe_MN83KnfvrrWLVWnxOJVbge5mvDKiFnafHl/exec";
 
 function getLineUnitPrice(l) {
   if (l.x.prices && l.o && l.x.prices[l.o] != null) {
