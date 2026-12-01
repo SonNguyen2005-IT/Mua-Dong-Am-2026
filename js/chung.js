@@ -10,7 +10,7 @@ const PRODUCTS = [
   { id: 1, n: "Bánh tráng 6 vị", p: 15000, i: "🥠", img: "hinh-anh/banh trang.png", o: ["Chanh sả", "Sa tế bò", "Rong biển", "Phô mai", "Gà quẩy", "Sa tế tôm"] },
   { id: 2, n: "Bánh tráng phơi sương", p: 10000, i: "🌫️", img: "hinh-anh/banh trang phoi suong.png", d: "Dẻo mềm, đậm đà" },
   { id: 3, n: "Thịt khô", p: 25000, i: "🥩", img: "hinh-anh/kho.png", o: ["Khô gà", "Khô bò", "Khô heo"] },
-  { id: 4, n: "Snacks", p: 20000, i: "🥜", img: "hinh-anh/snack.png", o: ["Đậu phộng dừa", "Đậu phộng cay", "Snack pillows sữa dừa", "Snack pillows socola"] },
+  { id: 4, n: "Snacks", p: 20000, i: "🥜", img: "hinh-anh/snack.png", o: ["Đậu phộng dừa", "Đậu phộng cay", "Snack pillows sữa dừa", "Snack pillows socola", "Bim bim đậu xanh"] },
   { id: 5, n: "Bỏng ngô vị caramel", p: 20000, i: "🍿", img: "hinh-anh/bong ngo.png", d: "Giòn ngọt, thơm bơ" },
   {
     id: 6,
