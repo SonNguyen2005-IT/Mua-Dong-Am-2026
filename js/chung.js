@@ -142,7 +142,7 @@ function qrHtml() {
 }
 
 function bankInfo(amt, nd) {
-  return `<span class="bank-name">${esc(BANK.bank)}</span><br>Số tài khoản: <b>${esc(BANK.acc)}</b><br>Chủ tài khoản: <b>${esc(BANK.holder)}</b><br>Số tiền: <b>${esc(amt)}</b><br>Nội dung: <b>${esc(nd)}</b>`;
+  return `<span class="bank-name">${esc(BANK.bank)}</span><br>Số tài khoản: <b>${esc(BANK.acc)}</b><br>Chủ tài khoản: <b>${esc(BANK.holder)}</b>`;
 }
 
 function fallbackCopy(text, cb) {
