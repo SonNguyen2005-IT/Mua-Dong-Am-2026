@@ -1,56 +1,94 @@
 /* ==========================================================================
-   1. Variables & Theme
+   1. Variables & Theme (Hồng phấn tím sương)
    ========================================================================== */
 :root {
   --font: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-  --bg: #fff6ea;
-  --surface: #fffdf9;
-  --ink: #361710;
-  --muted: #775446;
-  --wine: #8c2a1c;
-  --wine-deep: #6d1e13;
-  --banner-start: #8c2a1c;
-  --banner-end: #6d1e13;
-  --amber: #f2a03d;
-  --peach: #fbe0b8;
-  --line: #ead0ae;
-  --onwine: #fff8ee;
-  --shadow-sm: 0 2px 8px rgba(54, 23, 16, .05);
-  --shadow-md: 0 12px 28px rgba(54, 23, 16, .09);
+
+  /* Nền & bề mặt */
+  --bg:
+    radial-gradient(circle at 14% 16%, rgba(255, 206, 232, 0.65), transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(214, 198, 255, 0.62), transparent 45%),
+    radial-gradient(circle at 52% 92%, rgba(255, 226, 238, 0.58), transparent 52%),
+    linear-gradient(155deg, #fdf3f8 0%, #f5eeff 52%, #fff6f9 100%);
+  --surface: rgba(255, 251, 254, 0.86);
+  --peach: #f6e2ee;
+  --line: #e6cce0;
+
+  /* Chữ & điểm nhấn */
+  --ink: #352242;
+  --muted: #6f5980;
+  --wine: #a84b7d;
+  --wine-deep: #863561;
+  --amber: #e28ab5;
+  --onwine: #fff9fc;
+  --btn-ink: #2c1726;
+
+  /* Thanh thông báo & footer */
+  --banner-start: #9b4373;
+  --banner-end: #782d57;
+  --footer-bg: #2d1838;
+  --footer-ink: #f2dff2;
+  --footer-link: #f7b5d4;
+
+  /* Độ bóng */
+  --shadow-sm: 0 4px 14px rgba(108, 64, 122, 0.07);
+  --shadow-md: 0 14px 32px rgba(108, 64, 122, 0.13);
 }
 
 :root[data-theme="dark"] {
-  --bg: #24100b;
-  --surface: #331811;
-  --ink: #ffeede;
-  --muted: #cfa78e;
-  --wine: #f3a545;
-  --wine-deep: #d88827;
-  --banner-start: #6e2015;
-  --banner-end: #49130c;
-  --peach: #52281a;
-  --line: #552f22;
-  --onwine: #24100b;
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .22);
-  --shadow-md: 0 14px 30px rgba(0, 0, 0, .32);
+  --bg:
+    radial-gradient(circle at 18% 15%, rgba(168, 75, 125, 0.22), transparent 45%),
+    radial-gradient(circle at 84% 20%, rgba(126, 92, 196, 0.2), transparent 48%),
+    linear-gradient(160deg, #1d1124 0%, #241430 55%, #191020 100%);
+  --surface: rgba(39, 23, 51, 0.9);
+  --peach: #3b2249;
+  --line: #4d305e;
+
+  --ink: #f8ecf8;
+  --muted: #c5b0d4;
+  --wine: #f09ac6;
+  --wine-deep: #d97aa9;
+  --amber: #e68ec0;
+  --onwine: #24112b;
+  --btn-ink: #24112b;
+
+  --banner-start: #5a2445;
+  --banner-end: #3f1730;
+  --footer-bg: #160c1c;
+  --footer-ink: #e4cfe8;
+  --footer-link: #f4a4cc;
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.36);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #24100b;
-    --surface: #331811;
-    --ink: #ffeede;
-    --muted: #cfa78e;
-    --wine: #f3a545;
-    --wine-deep: #d88827;
-    --banner-start: #6e2015;
-    --banner-end: #49130c;
-    --peach: #52281a;
-    --line: #552f22;
-    --onwine: #24100b;
-    --shadow-sm: 0 2px 10px rgba(0, 0, 0, .22);
-    --shadow-md: 0 14px 30px rgba(0, 0, 0, .32);
+    --bg:
+      radial-gradient(circle at 18% 15%, rgba(168, 75, 125, 0.22), transparent 45%),
+      radial-gradient(circle at 84% 20%, rgba(126, 92, 196, 0.2), transparent 48%),
+      linear-gradient(160deg, #1d1124 0%, #241430 55%, #191020 100%);
+    --surface: rgba(39, 23, 51, 0.9);
+    --peach: #3b2249;
+    --line: #4d305e;
+
+    --ink: #f8ecf8;
+    --muted: #c5b0d4;
+    --wine: #f09ac6;
+    --wine-deep: #d97aa9;
+    --amber: #e68ec0;
+    --onwine: #24112b;
+    --btn-ink: #24112b;
+
+    --banner-start: #5a2445;
+    --banner-end: #3f1730;
+    --footer-bg: #160c1c;
+    --footer-ink: #e4cfe8;
+    --footer-link: #f4a4cc;
+
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.36);
     color-scheme: dark;
   }
 }
@@ -74,6 +112,7 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--bg);
+  background-attachment: fixed;
   color: var(--ink);
   font: 400 16px/1.65 var(--font);
   -webkit-font-smoothing: antialiased;
@@ -82,7 +121,7 @@ body {
 main {
   flex: 1 0 auto;
   padding-bottom: 64px;
-  animation: fadein .28s ease;
+  animation: fadein 0.28s ease;
 }
 
 @keyframes fadein {
@@ -147,8 +186,8 @@ a {
    ========================================================================== */
 .ann,
 .top {
-  background: var(--banner-end);
-  color: #fff6ea;
+  background: linear-gradient(90deg, var(--banner-start), var(--banner-end));
+  color: var(--onwine);
   text-align: center;
   font-size: 13px;
   font-weight: 500;
@@ -160,9 +199,9 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
 }
@@ -219,12 +258,12 @@ a {
   font-size: 15px;
   padding: 8px 14px;
   border-radius: 999px;
-  transition: background .18s, color .18s;
+  transition: background 0.18s, color 0.18s;
 }
 
 .nav a.l:hover,
 .nav nav a:hover {
-  background: color-mix(in srgb, var(--peach) 55%, transparent);
+  background: color-mix(in srgb, var(--peach) 65%, transparent);
 }
 
 .nav a.l.on,
@@ -263,7 +302,7 @@ a {
   height: 22px;
   border-radius: 999px;
   background: var(--amber);
-  color: #361710;
+  color: var(--btn-ink);
   font-size: 12px;
   font-weight: 700;
   padding: 0 6px;
@@ -331,7 +370,7 @@ section.sec + section.sec {
 .eyebrow {
   display: inline-block;
   font: 700 12px/1 var(--font);
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--wine);
   margin-bottom: 8px;
@@ -339,7 +378,7 @@ section.sec + section.sec {
 
 h2 {
   font-size: clamp(28px, 4vw, 38px);
-  letter-spacing: -.015em;
+  letter-spacing: -0.015em;
   margin-bottom: 8px;
 }
 
@@ -369,15 +408,16 @@ h2 {
   font: 600 15px/1.2 var(--font);
   cursor: pointer;
   background: var(--amber);
-  color: #361710;
+  color: var(--btn-ink);
   text-decoration: none;
   box-shadow: var(--shadow-sm);
-  transition: transform .18s, filter .18s;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.05);
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: var(--shadow-md);
 }
 
 .btn.alt {
@@ -386,20 +426,22 @@ h2 {
 }
 
 .btn.ghost {
-  background: rgba(255, 255, 255, .08);
-  border: 1.5px solid rgba(255, 247, 236, .55);
-  color: #fff7ec;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 249, 252, 0.65);
+  color: var(--onwine);
   box-shadow: none;
 }
 
 .btn.ghost:hover {
-  background: rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .panel {
   background: var(--surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 22px;
   box-shadow: var(--shadow-sm);
   padding: 24px;
 }
@@ -442,11 +484,13 @@ h2 {
   flex-direction: column;
   justify-content: space-between;
   background: var(--surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 22px;
   padding: 14px;
   box-shadow: var(--shadow-sm);
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   text-decoration: none;
   color: inherit;
 }
@@ -473,10 +517,10 @@ h2 {
 
 .card-media {
   aspect-ratio: 4 / 3;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--peach) 60%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  background: color-mix(in srgb, var(--peach) 65%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
   display: grid;
   place-items: center;
   font-size: 62px;
@@ -488,11 +532,11 @@ h2 {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform .25s ease;
+  transition: transform 0.28s ease;
 }
 
 .card:hover .card-media img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .card-title {
@@ -530,7 +574,7 @@ h2 {
   place-items: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background .15s ease, color .15s ease, transform .15s ease;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 
 .card-cart-btn:hover {
@@ -557,10 +601,10 @@ h2 {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid color-mix(in srgb, var(--wine) 35%, var(--line));
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 14px;
-  box-shadow: 0 14px 32px rgba(45, 27, 18, .24);
-  animation: qpSlideUp .16s ease-out;
+  box-shadow: var(--shadow-md);
+  animation: qpSlideUp 0.18s ease-out;
 }
 
 @keyframes qpSlideUp {
@@ -588,7 +632,7 @@ h2 {
   padding: 0;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: var(--bg);
+  background: transparent;
   color: var(--muted);
   font-size: 16px;
   line-height: 1;
@@ -628,12 +672,12 @@ h2 {
   padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--ink);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
-  transition: background .14s ease, border-color .14s ease, color .14s ease;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 .qp-opts input:checked + span {
@@ -654,7 +698,7 @@ h2 {
   gap: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--peach) 45%, transparent);
   border: 1px solid var(--line);
   margin-bottom: 10px;
   font-size: 13px;
@@ -703,7 +747,7 @@ h2 {
   font: 700 13px/1.2 var(--font);
   padding: 10px 14px;
   cursor: pointer;
-  transition: background .15s ease;
+  transition: background 0.15s ease;
 }
 
 .qp-submit:hover {
@@ -716,16 +760,16 @@ h2 {
   bottom: 24px;
   transform: translateX(-50%) translateY(20px);
   z-index: 1100;
-  background: #2d1b12;
-  color: #fff7ec;
+  background: var(--footer-bg);
+  color: var(--onwine);
   padding: 11px 18px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
+  box-shadow: var(--shadow-md);
   opacity: 0;
   pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .qa-toast.show {
@@ -845,7 +889,7 @@ h2 {
   height: 210px;
   margin: 10px auto 0;
   border: 2px dashed var(--line);
-  border-radius: 16px;
+  border-radius: 18px;
   display: grid;
   place-items: center;
   color: var(--muted);
@@ -853,11 +897,13 @@ h2 {
   font-size: 13.5px;
 }
 
+/* Giữ nền trắng sáng cố định để quét QR ngân hàng luôn rõ nét */
 .qrimg {
   max-width: 220px;
   width: 100%;
-  border-radius: 12px;
-  background: #fff;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #1a1a1a;
   padding: 8px;
   margin-top: 10px;
   border: 1px solid var(--line);
@@ -875,8 +921,8 @@ h2 {
    ========================================================================== */
 footer {
   flex-shrink: 0;
-  background: #280f0a;
-  color: #ead0b5;
+  background: var(--footer-bg);
+  color: var(--footer-ink);
   padding: 36px 0 calc(28px + env(safe-area-inset-bottom, 0px));
   font-size: 14px;
 }
@@ -901,7 +947,7 @@ footer .finfo {
 }
 
 footer a {
-  color: var(--amber);
+  color: var(--footer-link);
   text-decoration: none;
   font-weight: 500;
 }
@@ -913,9 +959,9 @@ footer a:hover {
 .fcopy {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, .12);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 13px;
-  color: rgba(234, 208, 181, .78);
+  color: color-mix(in srgb, var(--footer-ink) 78%, transparent);
 }
 
 /* ==========================================================================
